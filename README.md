@@ -8,13 +8,14 @@ owner: ishizu
 
 # FDE プレイブック
 
-AIコンサル / FDE（Forward Deployed Engineer）として、現場に入り込んでAIを業務に定着させるための進め方をまとめたもの。
-元はAIとの壁打ちメモ。事実確認をして誤りを直し、抜けていた論点（偽装請負、Atlassian Rovo、Evalの判定ミスなど）を足した。
+AIコンサル / FDE（Forward Deployed Engineer）として、私がどう考え、どう進め、どう振る舞うかを公開しているプレイブックです。
+
+**顧客の方に読まれる前提で書いています。** 進め方・契約・リスク・エンジニアとの関わり方まで、裏表なく開示します。内容は実務を通じて更新していきます。
 
 ## TL;DR
 
 - FDEの価値は「AIを入れること」ではなく、**業務の成果と意思決定を前に進めること**。
-- **顧客のエンジニアと対立しない。** 相手の領域を尊重し、決めるのも保守するのも相手。手柄は相手に渡す。
+- **顧客のエンジニアと対立しない。** 相手の領域を尊重し、決めるのも保守するのも相手。成果はチームのものとして報告する。
 - 武器は4つ：**プロトタイプ（見せる）・CI（止める）・Eval（測る）・SSOT（揃える）**。
 - 既存のJira / Confluence は壊さず、**横に差し込んで、効果が出た領域から段階的に移す**。
 - 契約は**フェーズごとに形態と出口条件（Gate）を分ける**。客先常駐では**偽装請負**に注意する。
@@ -75,10 +76,10 @@ flowchart TB
 | 3 | [docs/03_architecture.md](docs/03_architecture.md) | Markdown正本・用語Wiki・引用付きAIチャット、クラウドかローカルか、検索基盤 |
 | 4 | [docs/04_ci-and-eval.md](docs/04_ci-and-eval.md) | CIレビュー、Evalの設計・採点・原因タグ、E2E |
 | 5 | [docs/05_contract-and-scope.md](docs/05_contract-and-scope.md) | 契約形態、スコープの切り方、**偽装請負対策** |
-| 6 | [docs/06_change-management.md](docs/06_change-management.md) | 現場の反発を防ぐ、フィードバック収集、浮いたコストの再配分 |
+| 6 | [docs/06_change-management.md](docs/06_change-management.md) | 現場の負担にしない、フィードバック収集、浮いたコストの再配分 |
 | 7 | [docs/07_demo-and-portfolio.md](docs/07_demo-and-portfolio.md) | 商談デモ、ポートフォリオ用リポジトリ構成 |
 | 8 | [docs/08_cost-security-risk.md](docs/08_cost-security-risk.md) | コスト試算、AI特有のセキュリティ、法規制と責任、モデル更新、撤退基準、実績の残し方、パワポの位置づけ |
-| 9 | [docs/09_working-with-engineers.md](docs/09_working-with-engineers.md) | **顧客のエンジニアと対立しない**：反発の原因、原則、不意打ちをしない、言葉の選び方 |
+| 9 | [docs/09_working-with-engineers.md](docs/09_working-with-engineers.md) | **顧客のエンジニアと一緒に働くための約束**：私の働き方、先に見せる順番、使わない言葉、必ず指摘すること |
 | - | [glossary/terms.yml](glossary/terms.yml) | 用語集（ホバーWiki用） |
 
 ## ステータスの意味
