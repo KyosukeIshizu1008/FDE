@@ -1,17 +1,17 @@
 ---
 doc_id: demo_and_portfolio
-title: 商談デモとポートフォリオ
+title: デモ
 status: Draft
 updated: 2026-12-20
 ---
 
-# 商談デモとポートフォリオ
+# デモ
 
 ## TL;DR
 
 - 見せるのは4つ：**① 迷わない（用語ホバー）→ ② 根拠つきで答える → ③ 誤った改定を止める（CI）→ ④ 測る（Eval）**。
 - **データはすべてダミー**。冒頭で明言する。
-- 成功例より、**CIが誤りを止めた瞬間**の方が説得力がある。
+- うまくいく場面だけでなく、**CIが誤りを止める場面**もお見せする。
 - **経営層に見せる前に、顧客のエンジニアに先に見せる**（[09](09_working-with-engineers.md)）。
 
 ## 1. プロトタイプの位置づけ
@@ -21,7 +21,7 @@ updated: 2026-12-20
 - ルール：**1ユースケース・1画面**。「仮説検証用のモック（精度保証なし）」と明言する。最後に「本番化で解くべき論点」を添える。
 - 作り込みすぎない（「もうこれでいい」と誤解される）。
 
-## 2. 10分の商談デモ
+## 2. 10分のデモ
 
 ```mermaid
 flowchart LR
@@ -61,51 +61,7 @@ owner: operations_sample
 
 > 実在する組織の規程に見えないよう、「サンプル」と明記し、数値は架空にする。
 
-## 3. ポートフォリオ用のリポジトリ構成
-
-```
-demo-fde-ssot/
-├── README.md                    # 3分でわかる狙い、デモ手順、「ダミーデータのみ」の明記
-├── AGENTS.md / CLAUDE.md        # AIエージェント向けの禁止事項と完了条件
-├── glossary/terms.yml           # 用語辞書（10〜15語）
-├── docs/
-│   ├── _meta_schema.md          # Frontmatterの規約
-│   ├── mail_registered.md       # Shipped
-│   └── option_pilot_draft.md    # Draft（罠）
-├── eval/
-│   ├── dataset.jsonl            # 30問前後
-│   └── run_eval.py              # 採点と原因タグのレポート
-├── scripts/
-│   ├── ci_deterministic.py      # Block
-│   ├── ci_ai_review.py          # Warn（最大3点）
-│   └── build_wiki_and_index.py  # ホバー注釈とチャンクを作る
-├── app/                         # Wikiビューアとサイドバーのチャット
-└── .github/workflows/pr_gate.yml
-```
-
-### `AGENTS.md` に書くこと（どのAIツールでも共通）
-- `eval/dataset.jsonl` の期待値を勝手に変えない。`skip` を追加しない。
-- `Draft` を確定扱いにしない。
-- 完了条件：決定論CIを通り、`run_eval.py` の差分を確認したこと。
-- PRの本文に「MDの修正か、AIの改修か」を1行書く。
-
-## 4. 作る順番（4日間）
-
-| 日 | 作るもの |
-|---|---|
-| Day 1 | ダミー規程MD、`terms.yml`、`ci_deterministic.py`（まず止められるようにする） |
-| Day 2 | `build_wiki_and_index.py`、ホバー対応Wiki、引用付きチャット |
-| Day 3 | `dataset.jsonl`（20〜30問）、`run_eval.py`、`pr_gate.yml` |
-| Day 4 | わざと壊したPRを1本、90秒のデモ動画、商談用のサマリー |
-
-## 5. AIコーディングツールの選び方
-
-- **完走を優先するなら**：すでに契約していて手になじんでいるもの1つで通し切る（Claude Code / Codex / Gemini CLI など）。
-- **偏りを減らすなら**：実装とAIレビューで別系統のモデルを使う。
-- **顧客案件では**：顧客の既存契約（Microsoft / GitHub、Google、OpenAI、Anthropic）に合わせ、どのツールでも同じルールで動くように規約を `AGENTS.md` に置く。
-- ⚠ 「どのツールが一番採用されているか」は調査によって結果が割れる。数字を使うなら一次ソースを確認する。
-
-## 6. 本番化で残る差分（デモに1枚添える）
+## 3. 本番化で残る作業（デモに必ず添える）
 
 - SSO / ACLの同期
 - 閉域またはオンプレへの移行
