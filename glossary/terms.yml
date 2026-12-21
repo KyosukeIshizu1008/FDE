@@ -1,0 +1,57 @@
+# ホバーWiki用の用語辞書（Single Source of Truth）
+# match_mode: exact（完全一致）| first_only（ページ内の初出のみ）
+terms:
+  - term: FDE
+    short_def: Forward Deployed Engineer。顧客の現場に入り、課題の特定から実装・定着までを通しで担うエンジニア。
+    match_mode: first_only
+  - term: SSOT
+    short_def: Single Source of Truth。唯一の正本。ここではGit管理のMarkdown。
+    match_mode: first_only
+  - term: RAG
+    short_def: Retrieval-Augmented Generation。検索した文書を根拠としてLLMに渡し、回答させる方式。
+    match_mode: first_only
+  - term: Eval
+    short_def: AIの回答品質と事故（誤案内・権限漏れ・Draftの混入）を測る評価セットと評価の仕組み。
+    match_mode: first_only
+  - term: HITL
+    short_def: Human-in-the-Loop。AIが確定させず、人の判断やエスカレーションを挟むこと。
+    match_mode: first_only
+  - term: ACL
+    short_def: Access Control List。誰がどの文書を閲覧・検索できるかの制御。
+    match_mode: first_only
+  - term: ZDR
+    short_def: Zero Data Retention。AIの提供元が入力・出力を保存しない契約形態。
+    match_mode: first_only
+  - term: PoC
+    short_def: Proof of Concept。限られた範囲で実現性と効果を検証すること。
+    match_mode: first_only
+  - term: pgvector
+    short_def: PostgreSQLでベクトル検索を行うための拡張機能。
+    match_mode: exact
+  - term: ハイブリッド検索
+    short_def: キーワード検索（BM25など）とベクトル検索を組み合わせる検索方式。
+    match_mode: first_only
+  - term: Draft
+    short_def: 検討中の未確定ステータス。AIの確定回答には使わない。
+    match_mode: exact
+  - term: Shipped
+    short_def: 承認済みで施行中のステータス。AIが既定で検索する対象。
+    match_mode: exact
+  - term: 偽装請負
+    short_def: 請負・準委任の契約なのに、発注者が作業者に直接指示している状態。労働者派遣法違反になりうる。
+    match_mode: first_only
+  - term: 成果完成型準委任
+    short_def: 成果に対して報酬を払う準委任（2020年の民法改正で明文化）。完成させる義務はない。
+    match_mode: first_only
+  - term: 損害要償額
+    short_def: 書留などで、損害が出たときに賠償を求められる額として申し出る金額。
+    match_mode: exact
+  - term: プロンプトインジェクション
+    short_def: 文書や入力に指示文を紛れ込ませ、AIに本来の指示を無視させる攻撃。
+    match_mode: first_only
+  - term: トークン
+    short_def: LLMが文章を処理する単位。API料金はトークン数で決まる。
+    match_mode: first_only
+  - term: ADR
+    short_def: Architecture Decision Record。設計判断の内容・理由・採用しなかった案を記録する文書。
+    match_mode: exact
