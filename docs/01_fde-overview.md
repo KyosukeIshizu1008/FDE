@@ -7,7 +7,7 @@ updated: 2026-12-20
 
 # FDEとは
 
-## TL;DR
+## 要点
 
 **FDE = Forward Deployed Engineer。** 顧客の現場に入り込み、課題の特定からAIの実装、業務への定着までを通しで担うエンジニア兼コンサルタント。
 Palantir が確立した働き方で、OpenAI や Anthropic などのAI企業、国内のコンサル会社でも採用が広がっている。

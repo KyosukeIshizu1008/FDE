@@ -1,0 +1,67 @@
+site_name: FDE プレイブック
+site_description: FDE（Forward Deployed Engineer）として、どう考え、どう進め、どう振る舞うか
+site_url: https://kyosukeishizu1008.github.io/FDE/
+repo_url: https://github.com/KyosukeIshizu1008/FDE
+edit_uri: ""
+docs_dir: site_src
+site_dir: site
+
+theme:
+  name: material
+  language: ja
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - search.highlight
+    - content.tooltips
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: teal
+      toggle: { icon: material/weather-night, name: ダークモードへ }
+    - scheme: slate
+      primary: teal
+      toggle: { icon: material/weather-sunny, name: ライトモードへ }
+
+plugins:
+  - search:
+      lang: ja
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - abbr
+  - toc:
+      permalink: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - javascripts/glossary-data.js
+  - javascripts/glossary.js
+extra_css:
+  - javascripts/extra.css
+
+nav:
+  - はじめに: index.md
+  - 考え方:
+      - 01 FDEとは: 01_fde-overview.md
+      - 09 エンジニアとの約束: 09_working-with-engineers.md
+  - 進め方:
+      - 02 案件の進め方: 02_engagement-process.md
+      - 07 デモ: 07_demo-and-portfolio.md
+      - 06 現場定着: 06_change-management.md
+  - 仕組み:
+      - 03 アーキテクチャ: 03_architecture.md
+      - 04 CIとEval: 04_ci-and-eval.md
+  - 契約とリスク:
+      - 05 契約とスコープ: 05_contract-and-scope.md
+      - 08 コスト・セキュリティ・リスク: 08_cost-security-risk.md
+  - 用語集: glossary.md
