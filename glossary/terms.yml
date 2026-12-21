@@ -11,7 +11,7 @@ terms:
     short_def: Retrieval-Augmented Generation。検索した文書を根拠としてLLMに渡し、回答させる方式。
     match_mode: first_only
   - term: Eval
-    short_def: AIの回答品質と事故（誤案内・権限漏れ・Draftの混入）を測る評価セットと評価の仕組み。
+    short_def: 読みは「イーバル」（評価テスト）。AIの回答品質と事故（誤案内・権限漏れ・Draftの混入）を測る評価セットと評価の仕組み。
     match_mode: first_only
   - term: HITL
     short_def: Human-in-the-Loop。AIが確定させず、人の判断やエスカレーションを挟むこと。
